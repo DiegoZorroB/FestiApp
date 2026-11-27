@@ -1,0 +1,30 @@
+/* Estilos exclusivos del encabezado global y tarjetas KPI */
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kpi-icon-fucsia {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  background-color: rgba(217, 70, 239, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpi-icon-orange {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  background-color: rgba(251, 146, 60, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

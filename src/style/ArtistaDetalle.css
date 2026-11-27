@@ -1,0 +1,55 @@
+/* Estilos exclusivos del componente ArtistaDetalle */
+.detalle-card-principal {
+  border-color: rgba(217, 70, 239, 0.35) !important;
+}
+
+/* Avatar circular con inicial del artista (igual al Figma) */
+.artista-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-fucsia), var(--accent-orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Contador grande de presentaciones a la derecha */
+.detalle-contador {
+  text-align: right;
+}
+
+.detalle-contador-numero {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+/* Tarjeta interna de cada show del artista */
+.detalle-show-item {
+  background-color: rgba(24, 24, 27, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  transition: border-color 0.2s ease;
+}
+
+.detalle-show-item:hover {
+  border-color: rgba(217, 70, 239, 0.4);
+}
+
+.detalle-icono-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.65rem;
+  background-color: rgba(217, 70, 239, 0.15);
+  border: 1px solid rgba(217, 70, 239, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

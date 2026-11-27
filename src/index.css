@@ -1,1 +1,115 @@
-:root{font-family:Arial,sans-serif;color:#243b38;background:#f7f9f6}body{margin:0;background:#f7f9f6}h1,h2,h3,.topbar{font-family:Arial,sans-serif}.topbar{background:#fff;padding:19px 0;border-bottom:1px solid #e5ece7}.topbar strong{font-size:23px;color:#176b5b}.topbar span{color:#83918d;font-size:13px}.hero{background:linear-gradient(115deg,#d9f3e6,#f6edda);padding:64px 0 69px}.hero h1{font-weight:800;font-size:clamp(35px,5vw,58px);line-height:1.06;margin:12px 0;color:#184f45}.hero p{color:#55746c;font-size:17px}.eyebrow{font-weight:800;letter-spacing:2px;font-size:11px;color:#2a9b7b}.content{padding-top:45px;padding-bottom:75px}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}.section-heading h2{font-weight:700;font-size:28px;margin:4px 0}.pet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.pet-card{background:#fff;border-radius:19px;overflow:hidden;box-shadow:0 8px 28px #214f3910;border:1px solid #e7eee9}.pet-card img{width:100%;height:190px;object-fit:cover}.pet-card-body{padding:20px}.pet-card h3{font-weight:700;font-size:23px;margin:8px 0}.pet-card p,.muted{color:#81908a}.pet-species{background:#e4f5ed;color:#207b61;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700}.form-panel{background:white;border:1px solid #e7eee9;border-radius:20px;padding:28px;box-shadow:0 8px 28px #214f3910}.form-panel h2{font-weight:700;font-size:25px}.form-label{font-weight:700;font-size:13px;color:#465d55}.form-control,.form-select{padding:11px;border-color:#dce7e1}.btn-pet{background:#16876c;color:white;font-weight:700;padding:12px}.btn-pet:hover{background:#116e59;color:white}.empty-state{padding:40px;background:white;border-radius:16px;color:#7d9188}footer{text-align:center;border-top:1px solid #e5ece7;padding:24px;color:#91a29b;font-size:13px}@media(max-width:767px){.pet-grid{grid-template-columns:1fr}.hero{padding:40px 0}.content{padding-top:30px}}
+/* Importación de la fuente definida en Figma */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Variables de color de la paleta de Figma (Modo Oscuro) */
+:root {
+  --bg-page: #0b0b12;
+  --bg-card: rgba(24, 24, 27, 0.7);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-main: #f4f4f8;
+  --text-muted: #a1a1aa;
+  --accent-fucsia: #d946ef;
+  --accent-fucsia-light: #e879f9;
+  --accent-orange: #fb923c;
+  --status-success: #10b981;
+  --status-success-text: #6ee7b7;
+  --status-error: #ef4444;
+  --status-error-text: #f87171;
+}
+
+/* Reglas base del documento */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* Clases utilitarias globales compartidas entre componentes */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-fucsia-light);
+}
+
+.text-secondary-festi {
+  color: var(--text-muted) !important;
+}
+
+/* Tarjeta base oscura estilo Figma */
+.festi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  color: var(--text-main);
+}
+
+/* Botones globales */
+.btn-festi-primary {
+  background: linear-gradient(135deg, var(--accent-fucsia), var(--accent-orange));
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.btn-festi-primary:hover {
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+.btn-festi-danger {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--status-error-text);
+  font-weight: 500;
+}
+
+.btn-festi-danger:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+}
+
+.btn-festi-ghost {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.btn-festi-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Badges globales de género musical */
+.badge-genero {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.badge-rock { color: #fda4af; background-color: rgba(253, 164, 175, 0.12); }
+.badge-pop { color: #f0abfc; background-color: rgba(240, 171, 252, 0.12); }
+.badge-electronica { color: #67e8f9; background-color: rgba(103, 232, 249, 0.12); }
+.badge-urbano { color: #fcd34d; background-color: rgba(252, 211, 77, 0.12); }
+.badge-indie { color: #6ee7b7; background-color: rgba(110, 231, 183, 0.12); }
+.badge-jazz { color: #a5b4fc; background-color: rgba(165, 180, 252, 0.12); }
+.badge-default { color: #f4f4f8; background-color: rgba(255, 255, 255, 0.1); }
+
+/* Tamaños estándar de iconos PNG */
+.icono-sm {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.icono-btn {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
