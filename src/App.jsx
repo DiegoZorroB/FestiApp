@@ -7,6 +7,7 @@ import {
   obtenerPresentaciones,
   crearPresentacion,
   eliminarPresentacion,
+  actualizarPresentacion,
 } from './services/presentacionService.js';
 
 // Importamos los componentes globales de la interfaz (barra superior y encabezado con KPIs)
@@ -43,6 +44,18 @@ export default function App() {
   const [mensaje, setMensaje] = useState('');
   // Guarda mensajes de fallo HTTP para mostrar alertas rojas al usuario
   const [error, setError] = useState('');
+
+  // Oculta automáticamente los mensajes después de 4 segundos
+useEffect(() => {
+  if (!mensaje && !error) return;
+
+  const temporizador = setTimeout(() => {
+    setMensaje('');
+    setError('');
+  }, 4000);
+
+  return () => clearTimeout(temporizador);
+}, [mensaje, error]);
 
   /**
    * Consulta ambos recursos relacionados de la API en paralelo (GET /artistas y GET /presentaciones).
@@ -111,6 +124,25 @@ export default function App() {
       return true;
     } catch (e) {
       setError('No fue posible registrar la presentación.');
+      return false;
+    } finally {
+      setOcupado(false);
+    }
+  } 
+
+    // Actualiza una presentación existente
+  async function editarPresentacion(id, datos) {
+    setOcupado(true);
+    setError('');
+    setMensaje('');
+
+    try {
+      await actualizarPresentacion(id, datos);
+      await cargar();
+      setMensaje('Presentación actualizada correctamente.');
+      return true;
+    } catch (e) {
+      setError('No fue posible actualizar la presentación.');
       return false;
     } finally {
       setOcupado(false);
@@ -269,6 +301,7 @@ export default function App() {
                 artistas={artistas}
                 onEliminar={borrarPresentacion}
                 onSeleccionarArtista={abrirDetalleArtista}
+                onEditar={editarPresentacion}
                 ocupado={ocupado}
               />
             )}

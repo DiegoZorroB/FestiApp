@@ -30,3 +30,10 @@ export const eliminarPresentacion = (id) =>
   solicitud(`${API_URL}/${encodeURIComponent(id)}`, {
     method: 'DELETE',
   });
+
+  export const actualizarPresentacion = (id, presentacion) =>
+  solicitud(`${API_URL}/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(presentacion),
+  });
