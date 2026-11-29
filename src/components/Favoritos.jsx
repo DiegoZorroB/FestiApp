@@ -1,5 +1,19 @@
 import '../style/Artistas.css';
 
+function obtenerGeneroReal(artista) {
+  const generoForm = artista.genero || artista.generoMusical;
+  if (generoForm && String(generoForm).trim() !== '') {
+    return String(generoForm).trim();
+  }
+
+  const generoApi = artista.genero_musical;
+  if (generoApi && !/^genero_musical\s*\d+$/i.test(String(generoApi).trim())) {
+    return String(generoApi).trim();
+  }
+
+  return 'Sin género';
+}
+
 function obtenerClaseGenero(genero = '') {
   const limpio = genero
     .toLowerCase()
@@ -22,7 +36,6 @@ export default function Favoritos({
   onToggleFavorito,
   onSeleccionarArtista,
 }) {
-  // Filtramos únicamente los artistas cuyo ID esté guardado en el estado favoritos
   const artistasFavoritos = artistas.filter((artista) => {
     const idArtista = artista.id_artista ?? artista.id;
     return favoritos.includes(String(idArtista));
@@ -37,7 +50,6 @@ export default function Favoritos({
 
   return (
     <section className="mt-2">
-      {/* Encabezado de sección */}
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="h5 text-white fw-bold mb-0">
           Artistas Favoritos{' '}
@@ -47,7 +59,6 @@ export default function Favoritos({
         </h2>
       </div>
 
-      {/* Renderizado condicional: mensaje vacío o tarjetas favoritas */}
       {artistasFavoritos.length === 0 ? (
         <div className="festi-estado-vacio">
           <p className="mb-1 text-white fw-semibold">
@@ -64,7 +75,8 @@ export default function Favoritos({
             const idArtista = artista.id_artista ?? artista.id;
             const totalShows = contarPresentaciones(idArtista);
             const inicial = (artista.nombre || '?').charAt(0).toUpperCase();
-            const claseGenero = obtenerClaseGenero(artista.genero_musical);
+            const generoMostrar = obtenerGeneroReal(artista);
+            const claseGenero = obtenerClaseGenero(generoMostrar);
 
             return (
               <div key={idArtista} className="col-12 col-md-6 col-lg-4">
@@ -102,7 +114,7 @@ export default function Favoritos({
 
                     <div>
                       <span className={`festi-badge-genero ${claseGenero}`}>
-                        {artista.genero_musical || 'Sin género'}
+                        {generoMostrar}
                       </span>
                     </div>
 

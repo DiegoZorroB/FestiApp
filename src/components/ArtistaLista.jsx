@@ -1,7 +1,22 @@
 import { useState } from 'react';
 import '../style/Artistas.css';
 
-// Normaliza el género (sin tildes y en minúsculas) para asignarle su clase de color CSS
+// Obtiene el género real priorizando el campo enviado por el formulario ('genero')
+// sobre el campo autogenerado de MockAPI ('genero_musical 6', etc.)
+function obtenerGeneroReal(artista) {
+  const generoForm = artista.genero || artista.generoMusical;
+  if (generoForm && String(generoForm).trim() !== '') {
+    return String(generoForm).trim();
+  }
+
+  const generoApi = artista.genero_musical;
+  if (generoApi && !/^genero_musical\s*\d+$/i.test(String(generoApi).trim())) {
+    return String(generoApi).trim();
+  }
+
+  return 'Sin género';
+}
+
 function obtenerClaseGenero(genero = '') {
   const limpio = genero
     .toLowerCase()
@@ -26,13 +41,13 @@ export default function ArtistaLista({
 }) {
   const [busqueda, setBusqueda] = useState('');
 
-  // Filtra en tiempo real por nombre, género musical o país
+  // Filtra en tiempo real por nombre, género real o país
   const artistasFiltrados = artistas.filter((artista) => {
     const termino = busqueda.toLowerCase().trim();
     if (!termino) return true;
 
     const nombre = (artista.nombre || '').toLowerCase();
-    const genero = (artista.genero_musical || '').toLowerCase();
+    const genero = obtenerGeneroReal(artista).toLowerCase();
     const pais = (artista.pais || '').toLowerCase();
 
     return (
@@ -42,7 +57,6 @@ export default function ArtistaLista({
     );
   });
 
-  // Cuenta cuántas presentaciones tiene asociadas un artista específico
   const contarPresentaciones = (idArtista) => {
     return presentaciones.filter((p) => {
       const idPresArtista = p.id_artista ?? p.artistaId;
@@ -52,7 +66,6 @@ export default function ArtistaLista({
 
   return (
     <section className="mt-2">
-      {/* Encabezado de sección + Buscador responsivo */}
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <h2 className="h5 text-white fw-bold mb-0">
           Artistas Participantes{' '}
@@ -87,7 +100,6 @@ export default function ArtistaLista({
         </div>
       </div>
 
-      {/* Cuadrícula responsiva de tarjetas (1 col móvil, 2 tablet, 3 escritorio) */}
       {artistasFiltrados.length === 0 ? (
         <div className="festi-estado-vacio">
           <p className="mb-1 text-white fw-semibold">
@@ -104,7 +116,8 @@ export default function ArtistaLista({
             const esFavorito = favoritos.includes(String(idArtista));
             const totalShows = contarPresentaciones(idArtista);
             const inicial = (artista.nombre || '?').charAt(0).toUpperCase();
-            const claseGenero = obtenerClaseGenero(artista.genero_musical);
+            const generoMostrar = obtenerGeneroReal(artista);
+            const claseGenero = obtenerClaseGenero(generoMostrar);
 
             return (
               <div key={idArtista} className="col-12 col-md-6 col-lg-4">
@@ -114,7 +127,6 @@ export default function ArtistaLista({
                   }`}
                 >
                   <div>
-                    {/* Fila superior: Avatar + Nombre + Botón Favorito */}
                     <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
                       <div className="d-flex align-items-center gap-3">
                         <div className="festi-avatar">{inicial}</div>
@@ -155,14 +167,12 @@ export default function ArtistaLista({
                       </button>
                     </div>
 
-                    {/* Etiqueta de género musical */}
                     <div>
                       <span className={`festi-badge-genero ${claseGenero}`}>
-                        {artista.genero_musical || 'Sin género'}
+                        {generoMostrar}
                       </span>
                     </div>
 
-                    {/* País de origen */}
                     <div className="festi-pais-texto">
                       <svg
                         width="14"
@@ -181,7 +191,6 @@ export default function ArtistaLista({
                     </div>
                   </div>
 
-                  {/* Acción para abrir ArtistaDetalle.jsx */}
                   <button
                     type="button"
                     className="festi-link-presentaciones"

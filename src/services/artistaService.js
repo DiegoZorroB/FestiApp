@@ -22,9 +22,16 @@ async function solicitud(url, opciones) {
 export const obtenerArtistas = () => solicitud(API_URL);
 
 // POST /artistas -> Registra un nuevo artista enviando sus datos en JSON
-export const crearArtista = (artista) =>
-  solicitud(API_URL, {
+export const crearArtista = (artista) => {
+  const payload = {
+    ...artista,
+    genero_musical:
+      artista.genero_musical || artista.genero || artista.generoMusical || '',
+  };
+
+  return solicitud(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(artista),
+    body: JSON.stringify(payload),
   });
+};
