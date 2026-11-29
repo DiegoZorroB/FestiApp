@@ -1,68 +1,142 @@
-/**
- * Componente Favoritos
- * Filtra y muestra únicamente los artistas marcados como favoritos por el usuario,
- * permitiendo acceder a su vista detallada o quitarlos de la lista.
- */
+import '../style/Artistas.css';
+
+function obtenerClaseGenero(genero = '') {
+  const limpio = genero
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+
+  if (limpio.includes('rock')) return 'rock';
+  if (limpio.includes('pop')) return 'pop';
+  if (limpio.includes('electronica')) return 'electronica';
+  if (limpio.includes('urbano')) return 'urbano';
+  if (limpio.includes('indie')) return 'indie';
+  return '';
+}
+
 export default function Favoritos({
-  artistas,
-  favoritos,
+  artistas = [],
+  presentaciones = [],
+  favoritos = [],
   onToggleFavorito,
   onSeleccionarArtista,
 }) {
-  // Filtramos los artistas cuyo ID esté guardado en el array de favoritos
-  const artistasFavoritos = artistas.filter((art) =>
-    favoritos.includes(String(art.id_artista ?? art.id))
-  );
+  // Filtramos únicamente los artistas cuyo ID esté guardado en el estado favoritos
+  const artistasFavoritos = artistas.filter((artista) => {
+    const idArtista = artista.id_artista ?? artista.id;
+    return favoritos.includes(String(idArtista));
+  });
 
-  if (artistasFavoritos.length === 0) {
-    return (
-      <div className="card festi-card p-5 text-center">
-        <h3 className="h5 fw-bold text-white mb-2">Aún no tienes artistas favoritos</h3>
-        <p className="text-secondary-festi small mb-0">
-          Marca con estrella (☆) a los artistas desde la pestaña Artistas para guardarlos aquí.
-        </p>
-      </div>
-    );
-  }
+  const contarPresentaciones = (idArtista) => {
+    return presentaciones.filter((p) => {
+      const idPresArtista = p.id_artista ?? p.artistaId;
+      return String(idPresArtista) === String(idArtista);
+    }).length;
+  };
 
   return (
-    <div className="row g-3">
-      {artistasFavoritos.map((art) => {
-        const idArt = art.id_artista ?? art.id;
-        const genero = art.genero_musical || art.genero || 'Sin género';
+    <section className="mt-2">
+      {/* Encabezado de sección */}
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h2 className="h5 text-white fw-bold mb-0">
+          Artistas Favoritos{' '}
+          <span className="text-secondary fw-normal">
+            ({artistasFavoritos.length})
+          </span>
+        </h2>
+      </div>
 
-        return (
-          <div key={idArt} className="col-md-6 col-lg-4">
-            <div className="card festi-card p-4 h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div className="d-flex justify-content-between align-items-start mb-2">
-                  <h4 className="h5 fw-bold text-white mb-0">{art.nombre}</h4>
+      {/* Renderizado condicional: mensaje vacío o tarjetas favoritas */}
+      {artistasFavoritos.length === 0 ? (
+        <div className="festi-estado-vacio">
+          <p className="mb-1 text-white fw-semibold">
+            Aún no tienes artistas favoritos
+          </p>
+          <p className="small mb-0">
+            Ve a la pestaña <strong>Artistas</strong> y pulsa el corazón en las
+            tarjetas que quieras guardar aquí.
+          </p>
+        </div>
+      ) : (
+        <div className="row g-4">
+          {artistasFavoritos.map((artista) => {
+            const idArtista = artista.id_artista ?? artista.id;
+            const totalShows = contarPresentaciones(idArtista);
+            const inicial = (artista.nombre || '?').charAt(0).toUpperCase();
+            const claseGenero = obtenerClaseGenero(artista.genero_musical);
+
+            return (
+              <div key={idArtista} className="col-12 col-md-6 col-lg-4">
+                <article className="festi-artista-card es-favorito">
+                  <div>
+                    <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+                      <div className="d-flex align-items-center gap-3">
+                        <div className="festi-avatar">{inicial}</div>
+                        <h3 className="festi-artista-nombre">
+                          {artista.nombre}
+                        </h3>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="festi-btn-favorito activo"
+                        onClick={() => onToggleFavorito(idArtista)}
+                        title="Quitar de favoritos"
+                        aria-label={`Quitar a ${artista.nombre} de favoritos`}
+                      >
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div>
+                      <span className={`festi-badge-genero ${claseGenero}`}>
+                        {artista.genero_musical || 'Sin género'}
+                      </span>
+                    </div>
+
+                    <div className="festi-pais-texto">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      <span>{artista.pais || 'País no especificado'}</span>
+                    </div>
+                  </div>
+
                   <button
                     type="button"
-                    className="btn btn-sm btn-festi-ghost text-warning"
-                    onClick={() => onToggleFavorito(idArt)}
-                    title="Quitar de favoritos"
+                    className="festi-link-presentaciones"
+                    onClick={() => onSeleccionarArtista(artista)}
                   >
-                    ★
+                    Ver presentaciones ({totalShows}) →
                   </button>
-                </div>
-                <span className="badge-genero badge-default d-inline-block mb-2">
-                  {genero}
-                </span>
-                <p className="text-secondary-festi small mb-3">{art.pais}</p>
+                </article>
               </div>
-
-              <button
-                type="button"
-                className="btn btn-sm btn-festi-ghost w-100"
-                onClick={() => onSeleccionarArtista(art)}
-              >
-                Ver presentaciones →
-              </button>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }
