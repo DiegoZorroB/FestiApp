@@ -1,0 +1,190 @@
+/* Contenedor del buscador */
+.festi-buscador-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.festi-buscador-icono {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.festi-buscador-input {
+  width: 100%;
+  background-color: #13131b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #f3f4f6;
+  padding: 0.55rem 0.9rem 0.55rem 2.4rem;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.festi-buscador-input::placeholder {
+  color: #6b7280;
+}
+
+.festi-buscador-input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
+}
+
+/* Tarjeta de Artista */
+.festi-artista-card {
+  background-color: #121219;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.festi-artista-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(168, 85, 247, 0.35);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.festi-artista-card.es-favorito {
+  border-color: rgba(236, 72, 153, 0.35);
+}
+
+/* Avatar circular con inicial */
+.festi-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f43f5e 0%, #c026d3 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.festi-artista-nombre {
+  color: #f9fafb;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Botón de corazón (Favorito) */
+.festi-btn-favorito {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.festi-btn-favorito:hover {
+  border-color: rgba(236, 72, 153, 0.5);
+  color: #ec4899;
+  background-color: rgba(236, 72, 153, 0.1);
+}
+
+.festi-btn-favorito.activo {
+  background-color: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.55);
+  color: #ec4899;
+}
+
+/* Etiquetas de género musical */
+.festi-badge-genero {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background-color: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.festi-badge-genero.rock {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.festi-badge-genero.pop {
+  background-color: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.festi-badge-genero.electronica {
+  background-color: rgba(6, 182, 212, 0.14);
+  color: #22d3ee;
+  border-color: rgba(6, 182, 212, 0.28);
+}
+
+.festi-badge-genero.urbano {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.festi-badge-genero.indie {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+/* Ubicación y enlace inferior */
+.festi-pais-texto {
+  color: #9ca3af;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.festi-link-presentaciones {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 1.1rem;
+  color: #a855f7;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.festi-link-presentaciones:hover {
+  color: #c084fc;
+  transform: translateX(3px);
+}
+
+/* Estado vacío (cuando no hay resultados o favoritos) */
+.festi-estado-vacio {
+  background-color: #121219;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #9ca3af;
+}
