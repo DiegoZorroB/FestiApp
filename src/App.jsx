@@ -50,7 +50,7 @@ export default function App() {
     } catch {
       // Evita fallos si el almacenamiento local está bloqueado en el navegador
     }
-  }, [favoritos]);
+  },  [favoritos]);
 
   // 3. ESTADOS DE CONTROL HTTP (Patrón de la plantilla de la profesora)
   // Indica si se están descargando datos inicialmente (muestra mensaje de carga)
