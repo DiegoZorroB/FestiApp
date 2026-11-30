@@ -27,13 +27,30 @@ export default function App() {
   const [artistas, setArtistas] = useState([]);
   const [presentaciones, setPresentaciones] = useState([]);
 
-  // 2. ESTADOS DE NAVEGACIÓN E INTERFAZ
+// 2. ESTADOS DE NAVEGACIÓN E INTERFAZ
   // Controla qué pestaña está activa ('general' | 'artistas' | 'favoritos' | 'cronograma')
   const [vistaActiva, setVistaActiva] = useState('general');
   // Guarda el objeto del artista seleccionado cuando se abre la vista ArtistaDetalle (o null si está cerrada)
   const [artistaSeleccionado, setArtistaSeleccionado] = useState(null);
-  // Almacena los IDs de los artistas marcados como favoritos por el usuario
-  const [favoritos, setFavoritos] = useState([]);
+
+  // Almacena los IDs de los artistas marcados como favoritos, recuperándolos de localStorage al iniciar
+  const [favoritos, setFavoritos] = useState(() => {
+    try {
+      const guardados = localStorage.getItem('festiapp_favoritos');
+      return guardados ? JSON.parse(guardados) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Sincroniza automáticamente localStorage cada vez que cambia el estado favoritos
+  useEffect(() => {
+    try {
+      localStorage.setItem('festiapp_favoritos', JSON.stringify(favoritos));
+    } catch {
+      // Evita fallos si el almacenamiento local está bloqueado en el navegador
+    }
+  }, [favoritos]);
 
   // 3. ESTADOS DE CONTROL HTTP (Patrón de la plantilla de la profesora)
   // Indica si se están descargando datos inicialmente (muestra mensaje de carga)
